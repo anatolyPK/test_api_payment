@@ -1,0 +1,16 @@
+from typing import Protocol
+
+from domain.repository import PaymentRepository
+from domain.events import Event
+
+
+class UnitOfWork(Protocol):
+    payments: PaymentRepository
+
+    async def __aenter__(self): ...
+    async def __aexit__(self, *args): ...
+
+    async def commit(self): ...
+    async def rollback(self): ...
+
+    def collect_event(self, event: Event): ...
